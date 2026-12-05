@@ -28,6 +28,11 @@ services:
       retries: 10
       start_period: 10s
     restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 256M
 
   backend:
     build:
@@ -56,11 +61,8 @@ services:
     deploy:
       resources:
         limits:
-          cpus: "1.0"
-          memory: 512M
-        reservations:
-          cpus: "0.25"
-          memory: 128M
+          cpus: "2.0"
+          memory: 64M
 
   frontend:
     build:
